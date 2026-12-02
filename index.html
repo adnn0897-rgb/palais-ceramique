@@ -20,7 +20,8 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FAF8F6;col
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
 .js .rv.in{opacity:1;transform:none}
 .fb{background:linear-gradient(135deg,#2a2320,#8C5220)}
-#hdr{background:linear-gradient(to bottom,rgba(22,19,17,.6),rgba(22,19,17,0))}
+#hdr{text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.mk-h{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 2px 10px rgba(0,0,0,.35))}
 .hs-i{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);transition:opacity 1.6s ease,transform 8s linear}
 .hs-i.on{opacity:1;transform:scale(1.07)}
 @media (prefers-reduced-motion:reduce){.hs-i{transition:opacity 1.6s ease}.hs-i.on{transform:none}}
@@ -45,28 +46,27 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FAF8F6;col
 
 <!-- NAVBAR -->
 <header id="hdr" class="absolute top-0 inset-x-0 z-50">
-  <div class="max-w-7xl mx-auto px-5 h-[72px] flex items-center justify-between">
-    <a href="#accueil" class="flex items-center gap-3 leading-none" aria-label="Palais Ceramic - By 2B2M Ceramic &amp; Design, accueil">
-      <span class="shrink-0 bg-[#D2BEA0] px-2 py-1.5"><svg class="mk h-10 w-7" aria-hidden="true"><use href="#lg"/></svg></span>
+  <div class="relative max-w-7xl mx-auto px-5 pt-5 sm:pt-7 flex flex-col items-center">
+    <a href="#accueil" class="flex items-center gap-3 sm:gap-5 leading-none" aria-label="Palais Ceramic - By 2B2M Ceramic &amp; Design, accueil">
+      <svg class="mk-h h-12 w-[34px] sm:h-[72px] sm:w-[51px] shrink-0" aria-hidden="true"><use href="#lg"/></svg>
       <span class="block">
-        <span class="block font-serif text-[17px] sm:text-[22px] tracking-[.14em] sm:tracking-[.18em] text-alb">PALAIS CERAMIC</span>
-        <span lang="ar" class="block font-ar text-alb/90 text-[14px] sm:text-[17px] leading-tight mt-0.5">قصر السيراميك</span>
-        <span class="block text-[9px] sm:text-[10px] tracking-[.1em] sm:tracking-[.14em] text-copper-light mt-1">By 2B2M CERAMIC &amp; DESIGN</span>
+        <span class="block font-serif text-xl sm:text-[34px] tracking-[.14em] sm:tracking-[.16em] text-white">PALAIS CERAMIC</span>
+        <span lang="ar" class="block font-ar text-white/90 text-[15px] sm:text-[22px] leading-tight mt-0.5">قصر السيراميك</span>
+        <span class="block text-[8px] sm:text-[11px] tracking-[.12em] sm:tracking-[.2em] text-copper-light mt-1.5">By 2B2M CERAMIC &amp; DESIGN</span>
       </span>
     </a>
-    <nav class="hidden lg:flex items-center gap-8 text-sm text-white/90" aria-label="Navigation principale">
+    <button id="burger" class="lg:hidden absolute right-3 top-4 sm:top-6 text-white p-2" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+    <nav class="hidden lg:flex items-center justify-center gap-9 text-sm text-white/90 mt-6" aria-label="Navigation principale">
       <a href="#accueil" class="hover:text-copper-light transition">Accueil</a>
       <a href="#univers" class="hover:text-copper-light transition">Nos Univers</a>
       <a href="#catalogue" class="hover:text-copper-light transition">Catalogue</a>
       <a href="#realisations" class="hover:text-copper-light transition">Réalisations</a>
       <a href="#contact" class="hover:text-copper-light transition">Showroom &amp; Contact</a>
+      <span class="w-px h-4 bg-white/30" aria-hidden="true"></span>
+      <a data-wa="Bonjour Palais Ceramic - By 2B2M Ceramic &amp; Design, je souhaite obtenir un devis." class="btn btn-o !py-2 !px-4 !text-[13px]"><svg class="w-4 h-4"><use href="#w"/></svg>Devis WhatsApp</a>
     </nav>
-    <div class="flex items-center gap-3">
-      <a data-wa="Bonjour Palais Ceramic - By 2B2M Ceramic &amp; Design, je souhaite obtenir un devis." class="btn btn-o !py-2 !px-4 !text-[13px] hidden sm:inline-flex"><svg class="w-4 h-4"><use href="#w"/></svg>Devis WhatsApp</a>
-      <button id="burger" class="lg:hidden text-alb p-2" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
-      </button>
-    </div>
   </div>
   <nav id="mnav" class="hidden lg:hidden border-t border-white/10 px-5 py-4 text-alb bg-char/95" aria-label="Menu mobile">
     <a href="#accueil" class="block py-2.5">Accueil</a>
@@ -84,14 +84,14 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FAF8F6;col
   <!-- Photos du diaporama : voir HERO_SLIDES dans le script -->
   <div id="hs" class="absolute inset-0" aria-hidden="true"></div>
   <div class="absolute inset-0 bg-gradient-to-b from-char/70 via-char/45 to-char/85"></div>
-  <div class="absolute inset-0 bg-gradient-to-r from-char/50 via-char/10 to-transparent"></div>
-  <div class="relative flex-1 flex items-center w-full max-w-7xl mx-auto px-5 pt-36 pb-16">
-    <div class="max-w-4xl">
+  <div class="absolute inset-0 bg-char/15"></div>
+  <div class="relative flex-1 flex items-center w-full max-w-7xl mx-auto px-5 pt-32 lg:pt-56 pb-16">
+    <div class="max-w-4xl mx-auto text-center">
       <span class="inline-block border border-copper/60 text-copper-light text-xs tracking-widest px-4 py-2 rounded-full backdrop-blur-sm">Showroom Fès • Livraison Nationale</span>
-      <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.04] mt-8">L'Art du Carrelage, du Sanitaire &amp; de la Salle de Bain d'Exception.</h1>
-      <div class="w-16 h-px bg-copper mt-9"></div>
-      <p class="mt-7 max-w-xl text-lg text-white/85 leading-relaxed">Carrelage, sanitaire, vasques, miroirs LED, robinetterie et accessoires, choisis avec vous pour vos villas, appartements, hôtels et projets commerciaux.</p>
-      <div class="mt-10 flex flex-wrap items-center gap-4">
+      <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl leading-[1.04] mt-8">L'Art du Carrelage, du Sanitaire &amp; de la Salle de Bain d'Exception.</h1>
+      <div class="w-16 h-px bg-copper mt-9 mx-auto"></div>
+      <p class="mt-7 max-w-xl mx-auto text-lg text-white/85 leading-relaxed">Carrelage, sanitaire, vasques, miroirs LED, robinetterie et accessoires, choisis avec vous pour vos villas, appartements, hôtels et projets commerciaux.</p>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
         <a href="#catalogue" class="btn btn-g">Explorer le Catalogue</a>
         <a data-wa="Bonjour Palais Ceramic - By 2B2M Ceramic &amp; Design, je souhaite un devis gratuit pour mon projet." class="btn btn-o"><svg class="w-4 h-4"><use href="#w"/></svg>Demander un Devis Gratuit</a>
       </div>
